@@ -1,0 +1,15 @@
+ {
+      "context": {
+        "environment": "production",
+        "region": "us-west-2",
+        "metadata_url": "https://100.100.100.200/latest/meta-data/",
+        "service_discovery": "enabled",
+        "health_check_interval": 30
+      },
+      "analysis": {
+        "context_enhancement": true,
+        "tool_integration": "mcp",
+        "knowledge_base": "enabled"
+      }
+    }
+
