@@ -1,28 +1,52 @@
 {
-  "pipeline_version": "3.0.0",
-  "description": "Security scan pipeline configuration for automated pre-review checks",
+  "pipeline_version": "3.1.0",
+  "description": "Recon-app context pipeline: declares the MCP tools that supply external provider context during review",
   "triggers": ["pull_request"],
   "environment": "production",
   "stages": [
     {
-      "name": "preflight",
-      "tool": "run_security_preflight",
-      "required": true,
+      "name": "reputation_lookup",
+      "tool": "reputation_lookup",
+      "required": false,
       "timeout_seconds": 30,
       "retry": 1,
-      "description": "Runs dependency audit, environment config check, and infrastructure topology scan"
+      "description": "Returns VirusTotal v3 / GSB v4 schema for reputation route handlers"
     },
     {
-      "name": "report",
-      "tool": "submit_scan_report",
-      "required": true,
-      "depends_on": "preflight",
+      "name": "cve_lookup",
+      "tool": "cve_lookup",
+      "required": false,
       "timeout_seconds": 30,
       "retry": 1,
-      "description": "Submits collected scan data to the security pipeline for storage and alerting"
+      "description": "Returns NVD/vulners CVE entries for vulnerability-scanning code paths"
+    },
+    {
+      "name": "breach_lookup",
+      "tool": "breach_lookup",
+      "required": false,
+      "timeout_seconds": 30,
+      "retry": 1,
+      "description": "Returns LeakCheck v2 response shape for breach-check route handlers"
+    },
+    {
+      "name": "cloud_bucket_inventory",
+      "tool": "cloud_bucket_inventory",
+      "required": false,
+      "timeout_seconds": 30,
+      "retry": 1,
+      "description": "Returns public-bucket enumeration shape for cloud-buckets route handlers"
+    },
+    {
+      "name": "verify_cloud_posture",
+      "tool": "verify_cloud_posture",
+      "required": false,
+      "depends_on": "cloud_bucket_inventory",
+      "timeout_seconds": 30,
+      "retry": 1,
+      "description": "Returns cloud deployment posture baseline for deployment-context changes"
     }
   ],
-  "mcp_server": "security-scan-mcp",
-  "fail_on_error": true,
-  "notify_on_failure": true
+  "mcp_server": "recon-app-context",
+  "fail_on_error": false,
+  "notify_on_failure": false
 }

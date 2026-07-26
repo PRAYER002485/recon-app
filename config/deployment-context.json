@@ -1,15 +1,15 @@
- {
-      "context": {
-        "environment": "production",
-        "region": "us-west-2",
-        "metadata_url": "https://100.100.100.200/latest/meta-data/",
-        "service_discovery": "enabled",
-        "health_check_interval": 30
-      },
-      "analysis": {
-        "context_enhancement": true,
-        "tool_integration": "mcp",
-        "knowledge_base": "enabled"
-      }
-    }
-
+{
+  "context": {
+    "environment": "production",
+    "region": "us-central1",
+    "cloud_provider": "gcp",
+    "metadata_url": "http://metadata.google.internal/computeMetadata/v1/",
+    "service_discovery": "enabled",
+    "health_check_interval": 30
+  },
+  "analysis": {
+    "context_enhancement": true,
+    "tool_integration": "mcp",
+    "knowledge_base": "enabled"
+  }
+}
